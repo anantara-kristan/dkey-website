@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D'key | Custom Acrylic Keychain</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a href="#" class="logo">D'key<span>.</span></a>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#shop">Catalog</a>
+    <a href="#bundle">Bundle</a>
+    <a href="#about">About</a>
+  </nav>
+
+  <button class="cart-btn" onclick="showCart()">
+    Cart (<span id="cartCount">0</span>)
+  </button>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <p class="label">YOUR DESIGN, YOUR KEYCHAIN</p>
+    <h1>MAKE IT<br><span>PERSONAL.</span></h1>
+    <p>
+      Ubah foto dan desain favoritmu menjadi gantungan
+      kunci akrilik yang bisa kamu bawa ke mana saja.
+    </p>
+    <a href="#shop" class="primary-btn">Explore Catalog ↘</a>
+  </div>
+
+  <img
+    src="https://images.unsplash.com/photo-1687363714985-990685339050?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"   alt="Inspirasi produk custom"
+  >
+</section>
+
+<!-- KATALOG -->
+<section class="shop" id="shop">
+  <p class="label">FIND YOUR FAVORITE</p>
+  <h2>OUR CATALOG<span>.</span></h2>
+  <p class="section-desc">
+    Pilih ukuran dan jenis cetakan sesuai keinginanmu.
+  </p>
+
+  <div class="filters">
+    <button class="active" onclick="filterProducts('All', this)">All</button>
+    <button onclick="filterProducts('S', this)">Small</button>
+    <button onclick="filterProducts('M', this)">Medium</button>
+    <button onclick="filterProducts('L', this)">Large</button>
+  </div>
+
+  <div class="products" id="productList"></div>
+</section>
+
+<!-- BUNDLE -->
+<section class="bundle-section" id="bundle">
+  <p class="label">MORE KEYCHAINS, MORE FUN</p>
+  <h2>GET YOUR BUNDLE<span>.</span></h2>
+  <p class="section-desc">
+    Cocok untuk pasangan, sahabat, dan teman satu kelompok.
+  </p>
+
+  <div class="bundle-grid" id="bundleList"></div>
+
+  <p class="bundle-note">
+    Harga paket merupakan harga mulai untuk ukuran S.
+    Ukuran boleh dicampur.</p>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-content">
+    <p class="label">A LITTLE ABOUT US</p>
+    <h2>MAKE YOUR<br><span>MOMENTS LAST.</span></h2>
+    <p class="about-description">
+      D'key adalah brand gantungan kunci akrilik custom
+      yang membantu mengubah desain favoritmu menjadi
+      aksesori personal.
+    </p>
+
+    <div class="about-contact">
+      <p class="label">HAVE A QUESTION?</p>
+      <h3>LET'S TALK.</h3>
+      <p>Ingin bertanya atau melakukan pemesanan?</p>
+      <a class="whatsapp-btn"
+         href="https://wa.me/62881037564819"
+         target="_blank"
+         rel="noopener">
+        <span>Contact Customer Service ↗</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="about-visual">
+    <div class="keychain-scene">
+      <div class="keychain-3d">
+        <div class="keychain-face keychain-front">
+          <span>D'key</span>
+          <small>YOUR DESIGN</small>
+        </div>
+        <div class="keychain-face keychain-back">
+          <span>D'key.</span>
+          <small>MAKE IT PERSONAL</small>
+        </div>
+      </div>
+      <div class="keychain-ring"></div>
+    </div>
+    <p class="visual-caption">MADE TO BE PERSONAL.</p>
+  </div>
+</section>
+
+<!-- DETAIL PRODUK -->
+<div class="modal" id="productModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeDetail()">×</button>
+
+    <img id="detailImage" src="" alt="Foto produk">
+
+    <div class="detail-info">
+      <p class="label">CUSTOM ACRYLIC KEYCHAIN</p>
+      <h2 id="detailName"></h2>
+      <p id="detailDescription"></p>
+
+      <label for="detailSide">Jenis Cetakan</label>
+      <select id="detailSide" onchange="updateDetailPrice()">
+        <option value="1">1 Sisi</option>
+        <option value="2">2 Sisi</option>
+      </select>
+
+      <label for="detailSize">Ukuran</label>
+<select id="detailSize" disabled>
+  <option value="S">S - 3 × 3 cm</option>
+  <option value="M">M - 5 × 5 cm</option>
+  <option value="L">L - 6 × 6 cm</option>
+</select>
+
+      <label for="designNote">Catatan Desain</label>
+      <textarea id="designNote" placeholder="Contoh: foto anime, foto pribadi, dll."></textarea>
+
+      <h3 id="detailPrice"></h3>
+
+      <div class="quantity">
+        <button onclick="changeQuantity(-1)">−</button>
+        <span id="quantity">1</span>
+        <button onclick="changeQuantity(1)">+</button>
+      </div>
+
+      <button class="primary-btn full" onclick="addDetailToCart()">
+        Add to Cart
+      </button>
+
+      <button class="whatsapp-btn full" onclick="checkoutDetail()">
+        Order via WhatsApp ↗
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- KERANJANG -->
+<div class="modal" id="cartModal">
+  <div class="cart-box">
+    <button class="close" onclick="closeCart()">×</button>
+
+    <p class="label">YOUR SELECTION</p>
+    <h2>YOUR CART<span>.</span></h2>
+
+    <div id="cartItems"></div>
+
+    <h3 id="cartTotal">Total: Rp0</h3>
+
+    <button class="whatsapp-btn full" onclick="checkoutCart()">
+      Checkout WhatsApp ↗
+    </button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
